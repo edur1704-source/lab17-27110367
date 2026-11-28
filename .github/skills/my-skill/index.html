@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wick & Whimsy | Little flames. Lovely moments.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F8E8E9;color:#493B38;font-family:Poppins,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#E9DCCB}
+.logo{font-family:'Playfair Display',serif;font-size:27px;color:#493B38}
+nav a{color:#493B38;text-decoration:none;margin-left:22px;font-size:13px}
+.hero{padding:85px 8%;text-align:center;background:linear-gradient(135deg,#F8E8E9,#E9DCCB)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(40px,7vw,70px);font-weight:500;margin-bottom:18px}
+.hero p{font-size:15px;margin-bottom:28px}
+.btn{background:#B66F83;color:white;padding:13px 28px;border:0;border-radius:30px;cursor:pointer;text-decoration:none;display:inline-block}
+h2{text-align:center;font-family:'Playfair Display',serif;font-size:38px;margin-bottom:35px}
+section{padding:65px 8%}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:25px}
+.card{background:#fffaf6;border-radius:18px;padding:16px;text-align:center;box-shadow:0 5px 20px #493b3810}
+.product-image{height:190px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:75px;background:#E9DCCB}
+.card h3{font-family:'Playfair Display',serif;font-size:23px;margin:15px 0 7px}
+.card p{font-size:13px;margin-bottom:12px}
+.price{font-weight:600;margin-bottom:15px}
+.about{text-align:center;background:#E9DCCB}
+.about p{max-width:650px;margin:auto;line-height:1.9}
+.contact{text-align:center}
+input{padding:14px;border:1px solid #B66F83;border-radius:25px;margin:8px;width:min(280px,100%)}
+footer{text-align:center;padding:30px;background:#493B38;color:white;font-size:13px}
+@media(max-width:600px){header{flex-direction:column;gap:15px}nav a{margin:0 7px}.hero{padding:65px 5%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Wick & Whimsy</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#about">Our Story</a>
+<a href="#contact">Contact</a>
+<a href="#shop">Bag (<span id="count">0</span>)</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Make room for a little glow.</h1>
+<p>Handmade candles. Beautiful scents. Little moments of magic.</p>
+<a href="#shop" class="btn">Explore Our Candles</a>
+</section>
+
+<section id="shop">
+<h2>Our Little Collection</h2>
+<div class="products">
+<div class="card">
+<div class="product-image">🌸</div>
+<h3>Blush Petals</h3>
+<p>A delicate floral escape.</p>
+<div class="price">PKR 1,500</div>
+<button class="btn" onclick="add()">Add to Bag</button>
+</div>
+<div class="card">
+<div class="product-image">🍦</div>
+<h3>Vanilla Dreams</h3>
+<p>Warm vanilla and sweet comfort.</p>
+<div class="price">PKR 1,800</div>
+<button class="btn" onclick="add()">Add to Bag</button>
+</div>
+<div class="card">
+<div class="product-image">🍓</div>
+<h3>Berry Bliss</h3>
+<p>A playful, fruity fragrance.</p>
+<div class="price">PKR 1,650</div>
+<button class="btn" onclick="add()">Add to Bag</button>
+</div>
+<div class="card">
+<div class="product-image">🌿</div>
+<h3>Lavender Hush</h3>
+<p>Calming notes for cosy evenings.</p>
+<div class="price">PKR 2,000</div>
+<button class="btn" onclick="add()">Add to Bag</button>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>Made with Love & Light</h2>
+<p>At Wick & Whimsy, we believe the smallest moments deserve a little magic. Our handmade soy candles are created to bring warmth, beautiful fragrances and a touch of joy into your everyday life. Perfect for gifting, self-care and slow evenings.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Stay in the Glow</h2>
+<p>Join our little circle for updates and lovely surprises.</p>
+<form onsubmit="event.preventDefault();alert('Thank you for joining Wick & Whimsy!')">
+<input type="email" placeholder="Your email address" required>
+<button class="btn" type="submit">Join Us</button>
+</form>
+</section>
+
+<footer>
+<p>Wick & Whimsy | Little flames. Lovely moments.</p>
+<p>Handmade with love. © 2026</p>
+</footer>
+
+<script>
+let bag=0;
+function add(){
+bag++;
+document.getElementById('count').textContent=bag;
+alert('A little glow has been added to your bag!');
+}
+</script>
+</body>
+</html>
